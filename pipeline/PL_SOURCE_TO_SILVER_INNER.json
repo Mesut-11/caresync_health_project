@@ -83,7 +83,7 @@
 							"type": "Expression"
 						},
 						"source_file_format": {
-							"value": "@activity('READ_TABLE_DETAILS').output.firstRow.source_file_format",
+							"value": "@coalesce(activity('READ_TABLE_DETAILS').output.firstRow.source_file_format,'')",
 							"type": "Expression"
 						}
 					}
