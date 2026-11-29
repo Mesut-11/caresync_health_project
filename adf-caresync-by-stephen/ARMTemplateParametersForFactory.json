@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-caresync-by-stephen"
+		},
+		"LS_DATABRICK_COMPUTE_properties_typeProperties_existingClusterId": {
+			"value": "1120-200834-nnlv0xih"
+		},
+		"LS_INSURANCE_AND_LAB_properties_typeProperties_url": {
+			"value": "https://insurance2labstoragelake.dfs.core.windows.net/"
+		},
+		"LS_MANAGE_SECRETS_properties_typeProperties_baseUrl": {
+			"value": "https://care-sync-secrets.vault.azure.net/"
+		},
+		"LS_POSTGRES_PATIENT_DOCTOR_properties_typeProperties_server": {
+			"value": "ep-long-hall-bekx3y4n-pooler.c-9.us-east-2.aws.neon.tech"
+		},
+		"LS_POSTGRES_PATIENT_DOCTOR_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"LS_POSTGRES_PATIENT_DOCTOR_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"LS_SQL_SERVER_CONFIG_properties_typeProperties_server": {
+			"value": "care-sync-health-data.database.windows.net"
+		},
+		"LS_SQL_SERVER_CONFIG_properties_typeProperties_database": {
+			"value": "care_sync_db"
+		},
+		"LS_SQL_SERVER_CONFIG_properties_typeProperties_userName": {
+			"value": "stephenmandie"
+		}
+	}
+}
