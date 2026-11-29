@@ -49,7 +49,11 @@
 				"outputs": [
 					{
 						"referenceName": "DS_ADLS_PARQUET",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"container_name": "ec",
+							"folder_name": "cjjcc"
+						}
 					}
 				]
 			}
