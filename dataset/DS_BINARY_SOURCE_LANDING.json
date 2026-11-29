@@ -1,0 +1,26 @@
+{
+	"name": "DS_BINARY_SOURCE_LANDING",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_INSURANCE_AND_LAB",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"directory_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": {
+					"value": "@dataset().directory_name",
+					"type": "Expression"
+				},
+				"fileSystem": "source"
+			}
+		}
+	}
+}
