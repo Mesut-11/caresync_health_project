@@ -432,6 +432,10 @@
 											"referenceName": "DS_BINARY_SOURCE_LANDING",
 											"type": "DatasetReference",
 											"parameters": {
+												"directory_name": {
+													"value": "@concat(\nactivity('READ_TABLE_DETAILS').output.firstRow.source_system,\n    '\\',\nactivity('READ_TABLE_DETAILS').output.firstRow.source_table_name,\n'\\',\nvariables('start_time')\n)",
+													"type": "Expression"
+												},
 												"container_name": "landing"
 											}
 										}
