@@ -1,6 +1,12 @@
 {
 	"name": "adf-caresync-by-stephen",
 	"properties": {
+		"globalParameters": {
+			"postgres_source": {
+				"type": "string",
+				"value": "neon_postgres"
+			}
+		},
 		"trustModeClaimForMi": {
 			"value": "Disabled",
 			"editable": true,
