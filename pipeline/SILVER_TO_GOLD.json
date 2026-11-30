@@ -52,39 +52,6 @@
 					"isSequential": false,
 					"activities": [
 						{
-							"name": "EXECUTE_FROM_SOURCE_TO_SILVER",
-							"type": "ExecutePipeline",
-							"dependsOn": [
-								{
-									"activity": "AUDIT_INGESTION_PROGRESS",
-									"dependencyConditions": [
-										"Succeeded"
-									]
-								}
-							],
-							"policy": {
-								"secureInput": false
-							},
-							"userProperties": [],
-							"typeProperties": {
-								"pipeline": {
-									"referenceName": "PL_SOURCE_TO_SILVER_INNER",
-									"type": "PipelineReference"
-								},
-								"waitOnCompletion": true,
-								"parameters": {
-									"table_id": {
-										"value": "@item().table_id",
-										"type": "Expression"
-									},
-									"adf_run_id": {
-										"value": "@pipeline().parameters.adf_run_id",
-										"type": "Expression"
-									}
-								}
-							}
-						},
-						{
 							"name": "AUDIT_INGESTION_PROGRESS",
 							"type": "Script",
 							"dependsOn": [],
@@ -118,9 +85,9 @@
 							"type": "Script",
 							"dependsOn": [
 								{
-									"activity": "EXECUTE_FROM_SOURCE_TO_SILVER",
+									"activity": "LOAD_COMMON_GOLD_LAYER_NOTEBOOK",
 									"dependencyConditions": [
-										"Failed"
+										"Succeeded"
 									]
 								}
 							],
@@ -147,6 +114,36 @@
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
+							}
+						},
+						{
+							"name": "LOAD_COMMON_GOLD_LAYER_NOTEBOOK",
+							"type": "DatabricksNotebook",
+							"dependsOn": [
+								{
+									"activity": "AUDIT_INGESTION_PROGRESS",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 2,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"notebookPath": {
+									"value": "/care_sync_project/care_sync_adb_repo/Gold/NB_@{item().gold_table_name}",
+									"type": "Expression"
+								}
+							},
+							"linkedServiceName": {
+								"referenceName": "LS_DATABRICK_COMPUTE",
+								"type": "LinkedServiceReference"
 							}
 						}
 					]
