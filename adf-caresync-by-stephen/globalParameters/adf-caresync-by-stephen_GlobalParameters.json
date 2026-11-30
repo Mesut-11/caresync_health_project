@@ -1,1 +1,10 @@
-{}
+{
+	"postgres_source": {
+		"type": "string",
+		"value": "neon_postgres"
+	},
+	"data_lake_source": {
+		"type": "string",
+		"value": "adls_csv"
+	}
+}

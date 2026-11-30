@@ -1162,6 +1162,110 @@
 				"[concat(variables('factoryId'), '/linkedServices/LS_SQL_SERVER_CONFIG')]",
 				"[concat(variables('factoryId'), '/linkedServices/LS_DATABRICK_COMPUTE')]"
 			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/PL_CARE_SYNC_MASTER')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "SOURCE_TO_SILVER_POSTGRES",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "PL_SOURCE_TO_SILVER",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"source_system": {
+									"value": "@pipeline().globalParameters.postgres_source",
+									"type": "Expression"
+								},
+								"adf_run_id": {
+									"value": "@pipeline().RunId",
+									"type": "Expression"
+								}
+							}
+						}
+					},
+					{
+						"name": "SOURCE_TO_SILVER_ADLS_GEN2",
+						"type": "ExecutePipeline",
+						"dependsOn": [],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "PL_SOURCE_TO_SILVER",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"source_system": {
+									"value": "@pipeline().globalParameters.data_lake_source",
+									"type": "Expression"
+								},
+								"adf_run_id": {
+									"value": "@pipeline().RunId",
+									"type": "Expression"
+								}
+							}
+						}
+					},
+					{
+						"name": "SILVER_TO_GOLD",
+						"type": "ExecutePipeline",
+						"dependsOn": [
+							{
+								"activity": "SOURCE_TO_SILVER_POSTGRES",
+								"dependencyConditions": [
+									"Completed"
+								]
+							},
+							{
+								"activity": "SOURCE_TO_SILVER_ADLS_GEN2",
+								"dependencyConditions": [
+									"Completed"
+								]
+							}
+						],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "SILVER_TO_GOLD",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"adf_run_id": {
+									"value": "@pipeline().RunId",
+									"type": "Expression"
+								}
+							}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/PL_SOURCE_TO_SILVER')]",
+				"[concat(variables('factoryId'), '/pipelines/SILVER_TO_GOLD')]"
+			]
 		}
 	]
 }
