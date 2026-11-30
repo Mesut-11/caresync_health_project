@@ -17,6 +17,10 @@
 					},
 					"waitOnCompletion": true,
 					"parameters": {
+						"source_system": {
+							"value": "@pipeline().globalParameters.postgres_source",
+							"type": "Expression"
+						},
 						"adf_run_id": {
 							"value": "@pipeline().RunId",
 							"type": "Expression"
@@ -39,6 +43,10 @@
 					},
 					"waitOnCompletion": true,
 					"parameters": {
+						"source_system": {
+							"value": "@pipeline().globalParameters.data_lake_source",
+							"type": "Expression"
+						},
 						"adf_run_id": {
 							"value": "@pipeline().RunId",
 							"type": "Expression"
