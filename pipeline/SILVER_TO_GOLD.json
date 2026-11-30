@@ -174,7 +174,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "UPDATE ctrl.audit_log \nSET status = 'SUCCESS' , \nrecords_written = '@{activity('FROM_SILVER_TO_GOD').output.runOutput}',\nend_time = SYSUTCDATETIME()\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}' AND table_id = @{item().table_id}",
+											"value": "UPDATE ctrl.audit_log \nSET status = 'SUCCESS' , \nrecords_written = '@{activity('FROM_SILVER_TO_GOD').output.runOutput.published_rows}',\nend_time = SYSUTCDATETIME()\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}' AND table_id = @{item().table_id}",
 											"type": "Expression"
 										}
 									}
