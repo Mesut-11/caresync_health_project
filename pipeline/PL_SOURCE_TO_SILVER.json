@@ -148,6 +148,19 @@
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
 							}
+						},
+						{
+							"name": "Fail1",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "EXECUTE_FROM_SOURCE_TO_SILVER",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"userProperties": []
 						}
 					]
 				}
