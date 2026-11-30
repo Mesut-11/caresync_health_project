@@ -1,0 +1,24 @@
+{
+	"name": "PL_CARE_SYNC_MASTER",
+	"properties": {
+		"activities": [
+			{
+				"name": "SOURCE_TO_SILVER_POSTGRES",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_SOURCE_TO_SILVER",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			}
+		],
+		"annotations": []
+	}
+}
