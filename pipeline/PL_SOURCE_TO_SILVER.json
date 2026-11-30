@@ -162,7 +162,10 @@
 							],
 							"userProperties": [],
 							"typeProperties": {
-								"message": "The inner pipeline has failed",
+								"message": {
+									"value": "@concat('The ',pipeline().Pipeline,' has failed trigged at ',pipeline().TriggerTime)",
+									"type": "Expression"
+								},
 								"errorCode": "500"
 							}
 						}
