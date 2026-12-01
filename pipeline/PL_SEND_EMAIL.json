@@ -78,7 +78,7 @@
 				"typeProperties": {
 					"variableName": "subject",
 					"value": {
-						"value": "@{pipeline().globalParameters.env}| @{\r\n    if(equals(\r\n    activity('READ_OVERALL_STATUS').output.firstRow.count,0 ),'SUCCESS','FAILED' )} | CARESYNC MASTER RUN",
+						"value": "@{pipeline().globalParameters.env} | @{\n    if(equals(\n    activity('READ_OVERALL_STATUS').output.firstRow.count,0 ),'SUCCESS','FAILED' )} | CARESYNC MASTER RUN",
 						"type": "Expression"
 					}
 				}
