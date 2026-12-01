@@ -27,7 +27,8 @@
 					"dataset": {
 						"referenceName": "LS_GET_CONFIG_INFO",
 						"type": "DatasetReference"
-					}
+					},
+					"firstRowOnly": false
 				}
 			},
 			{
@@ -41,7 +42,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "body_header",
-					"value": ""
+					"value": "CareSync pipeline scheduled run has completed. Check out the status"
 				}
 			}
 		],
