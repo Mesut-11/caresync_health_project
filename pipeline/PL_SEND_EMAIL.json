@@ -148,7 +148,7 @@
 				"typeProperties": {
 					"variableName": "assemble_email_body",
 					"value": {
-						"value": "variables('body_footer'){\n    \"subject\":\"@{variables('subject')}\",\n    \"email_recepients\":\"@{pipeline().globalParameters.email_receipient}\",\n    \"body_header\":\"@{variables('body_header')}\",\n    \"table_status\":activity('READ_TABLE_STATUS').output.value,\n    \"body_footer\":\"@{variables('body_footer')}\"\n    \n}",
+						"value": "variables('body_footer'){\n    \"subject\":\"@{variables('subject')}\",\n    \"email_recepients\":\"@{pipeline().globalParameters.email_receipient}\",\n    \"body_header\":\"@{variables('body_header')}\",\n    \"table_status\":@{activity('READ_TABLE_STATUS').output.value},\n    \"body_footer\":\"@{variables('body_footer')}\"\n    \n}",
 						"type": "Expression"
 					}
 				}
