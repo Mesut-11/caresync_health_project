@@ -44,6 +44,20 @@
 					"variableName": "body_header",
 					"value": "CareSync pipeline scheduled run has completed. Check out the status"
 				}
+			},
+			{
+				"name": "SET_BODY_FOOTER",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "body_header",
+					"value": "For on-call contact, stephen.mandivinga@gmail.com"
+				}
 			}
 		],
 		"parameters": {
