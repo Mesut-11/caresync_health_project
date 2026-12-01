@@ -1,6 +1,42 @@
 {
 	"name": "PL_SEND_EMAIL",
 	"properties": {
+		"activities": [
+			{
+				"name": "READ_TABLE_STATUS",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT * FROM ctrl.audit_log\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "LS_GET_CONFIG_INFO",
+						"type": "DatasetReference"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"adf_run_id": {
+				"type": "string",
+				"defaultValue": "f8d3f90a-37ab-4d56-bc01-e6d31ceb5dc7"
+			}
+		},
 		"annotations": []
 	}
 }
