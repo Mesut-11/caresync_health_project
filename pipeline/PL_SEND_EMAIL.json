@@ -112,7 +112,7 @@
 				}
 			},
 			{
-				"name": "Set variable1",
+				"name": "PREPARE_LOGIC_APP_BODY",
 				"type": "SetVariable",
 				"dependsOn": [
 					{
