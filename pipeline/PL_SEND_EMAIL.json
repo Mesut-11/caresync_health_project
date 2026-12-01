@@ -29,12 +29,31 @@
 						"type": "DatasetReference"
 					}
 				}
+			},
+			{
+				"name": "SET_BODY_HEADER",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "body_header",
+					"value": ""
+				}
 			}
 		],
 		"parameters": {
 			"adf_run_id": {
 				"type": "string",
 				"defaultValue": "f8d3f90a-37ab-4d56-bc01-e6d31ceb5dc7"
+			}
+		},
+		"variables": {
+			"body_header": {
+				"type": "String"
 			}
 		},
 		"annotations": []
