@@ -1565,6 +1565,37 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/LS_MANAGE_SECRETS')]"
 			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/TGR_CARE_SYNC_DAILY')]",
+			"type": "Microsoft.DataFactory/factories/triggers",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"runtimeState": "Started",
+				"pipelines": [
+					{
+						"pipelineReference": {
+							"referenceName": "PL_CARE_SYNC_MASTER",
+							"type": "PipelineReference"
+						},
+						"parameters": {}
+					}
+				],
+				"type": "ScheduleTrigger",
+				"typeProperties": {
+					"recurrence": {
+						"frequency": "Day",
+						"interval": 1,
+						"startTime": "2026-12-02T03:00:00Z",
+						"timeZone": "UTC",
+						"schedule": {}
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/pipelines/PL_CARE_SYNC_MASTER')]"
+			]
 		}
 	]
 }
