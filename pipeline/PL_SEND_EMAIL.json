@@ -62,7 +62,14 @@
 			{
 				"name": "SET_EMAIL_SUBJECT",
 				"type": "SetVariable",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "READ_OVERALL_STATUS",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"secureOutput": false,
 					"secureInput": false
@@ -70,8 +77,74 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "subject",
-					"value": "PROD | SUCCESS | CARESYNC MASTER RUN"
+					"value": {
+						"value": "@{pipeline().globalParameters.env}| @{\r\n    if(equals(\r\n    activity('READ_OVERALL_STATUS').output.firstRow.count,0 ),'SUCCESS','FAILED' )} | CARESYNC MASTER RUN",
+						"type": "Expression"
+					}
 				}
+			},
+			{
+				"name": "READ_OVERALL_STATUS",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT COUNT(*) AS count FROM ctrl.audit_log\nWHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'\nAND status != 'SUCCESS'",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "LS_GET_CONFIG_INFO",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "Set variable1",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "SET_EMAIL_SUBJECT",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "SET_BODY_FOOTER",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "SET_BODY_HEADER",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "READ_TABLE_STATUS",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": []
 			}
 		],
 		"parameters": {
