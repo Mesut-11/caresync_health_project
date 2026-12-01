@@ -1,0 +1,24 @@
+{
+	"name": "TGR_CARE_SYNC_DAILY",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "PL_CARE_SYNC_MASTER",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Day",
+				"interval": 1,
+				"startTime": "2026-12-02T03:00:00Z",
+				"timeZone": "UTC"
+			}
+		}
+	}
+}
