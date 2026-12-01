@@ -55,7 +55,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"variableName": "body_header",
+					"variableName": "body_footer",
 					"value": "For on-call contact, stephen.mandivinga@gmail.com"
 				}
 			},
@@ -144,7 +144,14 @@
 					"secureOutput": false,
 					"secureInput": false
 				},
-				"userProperties": []
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "assemble_email_body",
+					"value": {
+						"value": "{\n    \"subject\":\"@{variables('subject')}\",\n    \"email_recepients\":\"@{pipeline().globalParameters.email_receipient}\",\n    \"body_header\":\"@{variables('body_header')}\"\n    \n}",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
@@ -158,6 +165,15 @@
 				"type": "String"
 			},
 			"subject": {
+				"type": "String"
+			},
+			"assemble_emai_body": {
+				"type": "Array"
+			},
+			"assemble_email_body": {
+				"type": "String"
+			},
+			"body_footer": {
 				"type": "String"
 			}
 		},
