@@ -9,6 +9,10 @@
 			"data_lake_source": {
 				"type": "string",
 				"value": "adls_csv"
+			},
+			"email_receipient": {
+				"type": "string",
+				"value": "stephen.mandivinga@gmail.com"
 			}
 		},
 		"trustModeClaimForMi": {
